@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bucket Storage</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <h1 class="brand">Bucket Storage</h1>
+    <button id="btnNewBucket" class="btn primary block" type="button">Buat bucket</button>
+    <nav id="bucketList" class="bucket-list" aria-label="Daftar bucket"></nav>
+    <div id="usage" class="usage">Total terpakai: 0 B di 0 bucket</div>
+  </aside>
+
+  <main class="main" id="mainArea">
+    <header class="topbar">
+      <h2 id="bucketTitle" class="bucket-title">Pilih bucket</h2>
+      <div class="actions">
+        <input id="searchInput" class="search" type="search" placeholder="Cari nama..." autocomplete="off" aria-label="Cari nama file atau folder">
+        <button id="btnNewFolder" class="btn" type="button">Folder baru</button>
+        <button id="btnUpload" class="btn primary" type="button">Unggah file</button>
+        <button id="btnDeleteBucket" class="btn danger-outline" type="button">Hapus bucket</button>
+      </div>
+    </header>
+    <label class="scope" id="scopeBox" hidden><input type="checkbox" id="searchAll"> Cari di semua bucket</label>
+    <div id="crumbs" class="crumbs" aria-label="Lokasi folder"></div>
+    <div id="dropzone" class="dropzone">Seret file ke sini untuk mengunggah ke <b id="dzTarget">-</b></div>
+    <section id="content" class="panel" aria-live="polite"></section>
+  </main>
+</div>
+
+<input id="fileInput" type="file" multiple hidden accept=".pdf,.docx,.xlsx,.jpg,.jpeg">
+
+<dialog id="dlgInput" class="dialog">
+  <form id="dlgInputForm" method="dialog">
+    <h3 id="dlgInputTitle"></h3>
+    <p id="dlgInputHint" class="hint"></p>
+    <input id="dlgInputField" type="text" required maxlength="120" autocomplete="off">
+    <p id="dlgInputError" class="error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="dlgInputCancel">Batal</button>
+      <button type="submit" class="btn primary" id="dlgInputOk">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgConfirm" class="dialog">
+  <form method="dialog">
+    <h3 id="dlgConfirmTitle"></h3>
+    <p id="dlgConfirmText" class="hint"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="dlgConfirmCancel">Batal</button>
+      <button type="submit" class="btn danger" id="dlgConfirmOk">Hapus</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>

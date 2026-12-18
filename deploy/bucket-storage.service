@@ -1,0 +1,16 @@
+# Alternatif PM2: layanan systemd. Salin ke /etc/systemd/system/bucket-storage.service
+[Unit]
+Description=Bucket Storage (UAS Cloud Computing)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/bucket-storage
+Environment=NODE_ENV=production PORT=3000 HOST=127.0.0.1 STORAGE_DIR=/var/lib/bucket-storage TRUST_PROXY=true
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
